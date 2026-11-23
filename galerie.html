@@ -557,159 +557,180 @@
   </section>
 
   <script>
-    const models = [
-      {
-        name: "Premium doré",
-        price: "25 000 FCFA",
-        cover: "premiumdoré.jpeg",
-        link: "https://formulepremium.netlify.app"
-      },
-      {
-        name: "Premium rose",
-        price: "25 000 FCFA",
-        cover: "premiumrose.jpeg",
-        link: "https://premiumrose.netlify.app"
-      },
-      {
-        name: "Premium vert",
-        price: "25 000 FCFA",
-        cover: "premiumvert.jpeg",
-        link: "https://invitationpremiumvert.netlify.app"
-      },
-      {
-        name: "Simple terracota",
-        price: "10 000 FCFA",
-        cover: "terracota.jpeg",
-        link: "https://srouge.netlify.app"
-      },
-      {
-        name: "Doré-simple",
-        price: "10 000 FCFA",
-        cover: "smpledoré.jpeg",
-        link: "https://simpledore.netlify.app"
-      }
-    ];
+  const models = [
+    {
+      name: "Premium doré",
+      price: "25 000 FCFA",
+      cover: "premiumdoré.jpeg",
+      link: "https://formulepremium.netlify.app"
+    },
+    {
+      name: "Premium rose",
+      price: "25 000 FCFA",
+      cover: "premiumrose.jpeg",
+      link: "https://premiumrose.netlify.app"
+    },
+    {
+      name: "Premium vert",
+      price: "25 000 FCFA",
+      cover: "premiumvert.jpeg",
+      link: "https://invitationpremiumvert.netlify.app"
+    },
+    {
+      name: "Simple terracota",
+      price: "10 000 FCFA",
+      cover: "simpleterracota.png",
+      link: "https://srouge.netlify.app"
+    },
+    {
+      name: "Doré-simple",
+      price: "10 000 FCFA",
+      cover: "smpledoré.jpeg",
+      link: "https://simpledore.netlify.app"
+    }
+  ];
 
-    const galleryGrid = document.getElementById("galleryGrid");
-    const galleryPage = document.querySelector(".gallery-page");
-    const detailPage = document.getElementById("detailPage");
-    const frame = document.getElementById("invitationFrame");
-    const backToGridBtn = document.getElementById("backToGrid");
-    const orderBtn = document.getElementById("orderBtn");
+  const galleryGrid = document.getElementById("galleryGrid");
+  const galleryPage = document.querySelector(".gallery-page");
+  const detailPage = document.getElementById("detailPage");
+  const frame = document.getElementById("invitationFrame");
+  const backToGridBtn = document.getElementById("backToGrid");
+  const orderBtn = document.getElementById("orderBtn");
 
-    const whatsappLink =
-      "https://wa.me/221777600698?text=Bonjour%20PrêtA%2C%20je%20souhaite%20commander%20une%20invitation.";
+  let selectedModel = null;
 
-    history.replaceState(
-  { view: "gallery" },
-  "",
-  location.pathname + location.search
-);
-
-function renderGallery() {
-  galleryGrid.innerHTML = models.map((model, index) => `
-    <article class="model-card">
-      <button
-        class="model-cover"
-        data-index="${index}"
-        type="button"
-        aria-label="Découvrir ${model.name}"
-      >
-        <img
-          src="${model.cover}"
-          alt="Couverture du modèle ${model.name}"
-          loading="lazy"
-        >
-      </button>
-
-      <div class="model-body">
-        <div class="model-name">${model.name}</div>
-        <div class="model-price">${model.price}</div>
-        <button
-          class="discover-btn"
-          data-index="${index}"
-          type="button"
-        >
-          Découvrir
-        </button>
-      </div>
-    </article>
-  `).join("");
-
-  galleryGrid
-    .querySelectorAll(".model-cover, .discover-btn")
-    .forEach((button) => {
-      button.addEventListener("click", () => {
-        const index = Number(button.dataset.index);
-        openModel(index);
-      });
-    });
-}
-
-function showGallery() {
-  detailPage.classList.remove("active");
-  galleryPage.classList.remove("is-hidden");
-  galleryPage.hidden = false;
-  galleryPage.style.display = "";
-
-  frame.onload = null;
-  frame.src = "about:blank";
-
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-function showModel(index, addHistoryEntry = false) {
-  const model = models[index];
-  if (!model) return;
-
-  galleryPage.classList.add("is-hidden");
-  detailPage.classList.add("active");
-
-  orderBtn.onclick = () => {
-    window.open(whatsappLink, "_blank", "noopener,noreferrer");
-  };
-
-  if (addHistoryEntry) {
-    // L'entrée de galerie reste avant le chargement de l'iframe dans l'historique.
-    frame.onload = () => {
-      frame.onload = null;
-      history.pushState(
-        { view: "detail", modelIndex: index },
-        "",
-        `#modele-${index + 1}`
-      );
-    };
-  }
-
-  frame.src = model.link;
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-function openModel(index) {
-  showModel(index, true);
-}
-
-backToGridBtn.addEventListener("click", () => {
-  // Le bouton affiche directement la galerie, sans repasser par l'historique de l'iframe.
-  frame.onload = null;
+  // L'état initial de la page est la galerie.
   history.replaceState(
     { view: "gallery" },
     "",
     location.pathname + location.search
   );
-  showGallery();
-});
 
-window.addEventListener("popstate", (event) => {
-  if (event.state?.view === "detail") {
-    showModel(event.state.modelIndex);
-  } else {
-    showGallery();
+  function renderGallery() {
+    galleryGrid.innerHTML = models.map((model, index) => `
+      <article class="model-card">
+        <button
+          class="model-cover"
+          data-index="${index}"
+          type="button"
+          aria-label="Découvrir ${model.name}"
+        >
+          <img
+            src="${model.cover}"
+            alt="Couverture du modèle ${model.name}"
+            loading="lazy"
+          >
+        </button>
+
+        <div class="model-body">
+          <div class="model-name">${model.name}</div>
+          <div class="model-price">${model.price}</div>
+          <button
+            class="discover-btn"
+            data-index="${index}"
+            type="button"
+          >
+            Découvrir
+          </button>
+        </div>
+      </article>
+    `).join("");
+
+    galleryGrid
+      .querySelectorAll(".model-cover, .discover-btn")
+      .forEach((button) => {
+        button.addEventListener("click", () => {
+          openModel(Number(button.dataset.index));
+        });
+      });
   }
-});
 
-renderGallery();
-    
-  </script>
+  function showGallery() {
+    frame.onload = null;
+    frame.src = "about:blank";
+
+    detailPage.classList.remove("active");
+    galleryPage.classList.remove("is-hidden");
+    galleryPage.hidden = false;
+    galleryPage.style.display = "";
+
+    selectedModel = null;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function showModel(index, addHistoryEntry = false) {
+    const model = models[index];
+    if (!model) return;
+
+    selectedModel = model;
+
+    galleryPage.classList.add("is-hidden");
+    detailPage.classList.add("active");
+
+    if (addHistoryEntry) {
+      frame.onload = () => {
+        frame.onload = null;
+
+        // N'ajoute l'état que si l'utilisateur est toujours sur ce modèle.
+        if (
+          selectedModel === model &&
+          detailPage.classList.contains("active") &&
+          history.state?.view === "gallery"
+        ) {
+          history.pushState(
+            { view: "detail", modelIndex: index },
+            "",
+            `#modele-${index + 1}`
+          );
+        }
+      };
+    } else {
+      frame.onload = null;
+    }
+
+    frame.src = model.link;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function openModel(index) {
+    showModel(index, true);
+  }
+
+  orderBtn.addEventListener("click", () => {
+    if (!selectedModel) return;
+
+    const message =
+      `Bonjour PrêtA, je souhaite commander le modèle "${selectedModel.name}" ` +
+      `au tarif de ${selectedModel.price}.`;
+
+    const url =
+      "https://wa.me/221777600698?text=" +
+      encodeURIComponent(message);
+
+    window.open(url, "_blank", "noopener,noreferrer");
+  });
+
+  backToGridBtn.addEventListener("click", () => {
+    frame.onload = null;
+
+    history.replaceState(
+      { view: "gallery" },
+      "",
+      location.pathname + location.search
+    );
+
+    showGallery();
+  });
+
+  window.addEventListener("popstate", (event) => {
+    if (event.state?.view === "detail") {
+      showModel(event.state.modelIndex);
+    } else {
+      showGallery();
+    }
+  });
+
+  renderGallery();
+</script>-
 </body>
 </html>
