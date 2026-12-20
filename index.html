@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" type="imgjpeg" href="logop.jpeg">
-  <title>PrêtA. |Site d'invitation de mariage en ligne au Sénégal</title>
-  <meta name="description" content="Créez votre invitation de mariage digitale haut de gamme au Sénégal. 
+  <title>PrêtA. |Site d'invitation de mariage, d'anniversaire... en ligne au Sénégal</title>
+  <meta name="description" content="Créez votre invitation de mariage et pour tout évènement digitale haut de gamme au Sénégal. 
   Suivi RSVP sur whatsapp, galerie photos et itinéraire Google Maps à Dakar." >
 
   <style>
@@ -759,6 +759,30 @@
         padding: 25px 18px;
       }
     }
+
+    .demo-gallery {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.demo-gallery img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: contain;
+  border: 1px solid #eadfce;
+  border-radius: 16px;
+  background: #fff;
+}
+
+@media (max-width: 600px) {
+  .demo-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
     
   </style>
 
@@ -1089,7 +1113,7 @@
   <main>
     <section class="hero">
       <div class="container">
-        <span class="eyebrow">Invitations de mariage digitales</span>
+        <span class="eyebrow">Invitations de mariage digitales et pour tout évènement</span>
         <h1>Une invitation élégante pour un jour inoubliable.</h1>
         <p>
           Choisissez un modèle déjà prêt, personnalisez vos informations et
@@ -1594,21 +1618,15 @@
     </section>
 
      <section class="premium-demo" id="demo-premium">
-      <p class="demo-label">Démonstration</p>
-      <h2>Découvrez la formule Premium - thème vert</h2>
-      <p>
-        Découvrez l'ouverture de l'invitation, les animations,
-        les photos, la carte et les fonctionnalités incluses.
-      </p>
+      <p class="demo-label">Et bien plus que le mariage</p>
+      <h2>Découvrez nos autres créations</h2>
+      <div class="demo-gallery">
+  <img src="prom.jpeg" alt="Exemple d'invitation Bal de promo" loading="lazy">
+  <img src="birthnoor.png" alt="" loading="lazy">
+  <img src="birthwedding.jpg" alt="" loading="lazy">
+  <img src="birthawa.png" alt="Exemple d'invitation Premium vert" loading="lazy">
+</div>
 
-      <video
-        class="premium-demo-video"
-        controls
-        playsinline
-        preload="metadata">
-        <source src="Vidéo.mp4" type="video/mp4">
-          Votre navigateur ne prend pas en charge la vidéo.
-      </video>
     </section>
 
     
